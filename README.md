@@ -154,6 +154,11 @@ To put existing lines inside a block, select them and run **Surround With** from
 
 ### Commands
 
+- **PML: Update Methods List** writes the "Methods defined" table that AVEVA's PMLLIB forms and objects have in their header:
+  each method call with its argument types, return type and description, sorted.
+  An existing table is updated in place and keeps the descriptions typed into it; new methods take theirs from the comment above them.
+  It only runs when you call it from the Command Palette (assign a key under **Keyboard Shortcuts** if you like).
+- **PML: Insert Header** and **PML: Insert File Template**: see [New files and headers](#new-files-and-headers).
 - **PML Uglify** obfuscates the current file with a simple reversible scheme, for testing only.
   It does not support non-ASCII characters: files containing them give errors or unpredictable output.
 
@@ -164,7 +169,6 @@ To put existing lines inside a block, select them and run **Surround With** from
 ## Planned
 
 - Snippets for radio groups, sliders, menus and popups
-- **PML: Update Methods List**: the "Methods defined" table at the top of forms and objects
 - Go to definition, hover and references across PMLLIB folders
 - Diagnostics: unmatched blocks, file name vs definition name, unknown functions
 
