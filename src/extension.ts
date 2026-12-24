@@ -10,6 +10,7 @@ import { allMethods, allThisFields, documentLines, PmlDocumentSymbolProvider } f
 import { PmlFoldingRangeProvider } from './folding';
 import { PmlFormattingProvider } from './formatter';
 import { registerFormatOffer } from './formatOffer';
+import { DocumentWords } from './documentWords';
 
 
 export function activate(Context: vscode.ExtensionContext) {
@@ -29,6 +30,7 @@ function registerProviders(Context: vscode.ExtensionContext) {
     subscriptions.push(langs.registerCompletionItemProvider("pml", onlyIn(['code'], new GeneralKeyboards())));
     subscriptions.push(langs.registerCompletionItemProvider("pml", onlyIn(['code'], new GeneralMethods())));
     subscriptions.push(langs.registerCompletionItemProvider("pml", onlyIn(['code'], new VariableMethods()), '!'));
+    subscriptions.push(langs.registerCompletionItemProvider("pml", onlyIn(['code'], new DocumentWords())));
     subscriptions.push(langs.registerDocumentSymbolProvider("pml", new PmlDocumentSymbolProvider()));
     subscriptions.push(langs.registerFoldingRangeProvider("pml", new PmlFoldingRangeProvider()));
     const formatter = new PmlFormattingProvider();
