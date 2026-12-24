@@ -1,86 +1,129 @@
-# PML Extension for `Visual Studio Code`
+# PML for Visual Studio Code
+
+Language support for **PML** (Programmable Macro Language), the scripting language of AVEVA E3D and PDMS:
+highlighting, completion, outline, folding and snippets for functions, objects, forms and macros.
+
+Everything runs locally inside VS Code. The extension makes no network calls and doesn't connect to E3D.
 
 ## Requirements
 
-> Visual Studio Code 1.85 or later
+Visual Studio Code 1.85 or later.
+
+Supported file types: `.pmlfnc`, `.pmlobj`, `.pmlfrm`, `.pmlmac`, `.pmlcmd`, `.pmldat` and `.mac`.
 
 ## Features
 
-It provides syntax highlight for `Programmable Macro Language`.
+### Highlighting
 
-> Supported File Types: `.pmlfrm`, `.pmlmac`, `.pmlfnc`, `.pmlobj`, `.pmldat`, `.pmlcmd` and `.mac`
+- Keywords, operators, built-in types, `!local` and `!!global` variables, strings (`'...'` and `|...|`)
+  and comments (`--`, `$*`, `($ ... $)`).
+- Keywords are recognised in any case: `if`, `IF` and `If` are all highlighted.
 
-### Code Navigation
+### Completion
 
-- Starting with version `0.2.0`, `Go to symbol` functionality was added for pml files.
+- **Keywords** and general built-in methods.
+- **Variables** of the file you are editing (`!total`, `!items`, ...), kept up to date as you type.
+- **Methods after `!this.`**: typing `!this.` lists the methods defined in the file, in any case (`!THIS.` too).
+  This also works inside callback strings such as `callback |!this.apply()|`.
+  Picking a method inserts the call, for example `rename()` with the cursor between the brackets.
+- No suggestions inside comments, and no keyword or variable suggestions inside strings.
 
-    It can be triggered by one of two ways: 
+### Outline and navigation
 
-    - First Way:
-        - Windows/Linux: `Ctrl + shift + o`
-        - macOS : `Cmd + shift + o`
+The Outline view, breadcrumbs and **Go to Symbol** (`Ctrl+Shift+O`, or `Ctrl+P` then `@`) show the structure of
+the file as a tree:
 
-    - Second Way: 
-        - Windows/Linux: `Ctrl + P`, and typing `@`
-        - macOS : `Cmd + P`, and typing `@`
-    
-- Starting with version `0.2.0`, `Outline View` display for methods in the current opened file.
+```
+!!myForm
+  .count       REAL
+  .inputs
+    .name      text
+    .active    toggle
+  .apply       button
+  .myForm      ()
+  .apply       ()
+```
+
+- Objects show their members and methods; forms show their frames (nested), gadgets, members and methods.
+- Functions and methods show their parameters next to the name.
+
+### Folding
+
+Folding follows PML blocks, not indentation:
+
+- `define` ... `endmethod` / `endfunction` / `endobject`
+- `setup form` ... `exit` and `frame` ... `exit`
+- `if`, `do` and `handle` blocks, with each `elseif`, `else` and `elsehandle` branch folding on its own
+- `($ ... $)` comments and runs of `--` comment lines
+- your own regions:
+
+  ```
+  -- #region Gadget definitions
+  button .apply  |Apply|  callback |!this.apply()|
+  button .cancel |Cancel| callback |!this.hide()|
+  -- #endregion
+  ```
+
+The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K Ctrl+0`) to see a file's structure at a glance.
+
+### Editing
+
+- Typing `'` or `|` adds the closing quote, except inside comments and strings.
+- **Toggle Line Comment** (`Ctrl+/`) uses `--`; **Toggle Block Comment** (`Shift+Alt+A`) uses `($ ... $)`.
 
 ### Snippets
 
-Enable the support for tab-completion in Visual Studio code by setting:
+Type a prefix and pick the snippet from the suggestion list (or press Tab with `"editor.tabCompletion": "on"`).
+Tab then moves between the placeholders.
 
-> "editor.tabCompletion": "on".
-
-Then just type a snippet prefix, and press Tab to insert a snippet. Pressing tab again will move the cursor to different predefined areas.
-
-As of this release it has the following snippets defined:
-
-- **`pmlform`** : Creates the basic scaffolding for a new pml form.
-- **`pmlformg`**: Creates the basic scaffolding for a new pml form with a grid. This will also add the following methods out of the box, besides the constructor:
-  - _`rightClickGrid`_ : Defines right click trigger functionality;
-  - _`removeAll`_ : Removes all grid Contents;
-  - _`removeSelected`_ : Removes Selected rows from Grid;
-  - _`exportToExcel`_ : Exports grid contents to .xls file;
-  - _`initializeEmptyGrid`_ : Initialize an empty grid & set up the columns;
-  - _`appendToGrid(rows)`_ : Add an array of rows to the grid.
-- **`pmlfunc`** : Creates the basic scaffolding for a new pml function.
-- **`pmlmet`** : Creates the basic scaffolding for a new pml method.
-- **`pmlobj`** : Creates the basic scaffolding for a new pml object.
-
-Less significant snippets like:
-
-- **`pmlbut`** : Creates the basic code for adding a new button on a plm form.
-- **`using namespace`** : Suggests the most commonly used namespaces
+| Prefix | Inserts |
+|---|---|
+| `pmlfunc` | a new function |
+| `pmlobj` | a new object |
+| `pmlmet` | a new method |
+| `pmlform` | a new form |
+| `pmlformg` | a new form with a .NET grid, plus methods to fill, clear and export it and handle a right click |
+| `pmlcmd` | a new command |
+| `pmlbut` | a button gadget |
+| `using namespace` | a `using namespace` line, with a choice of common AVEVA .NET namespaces |
+| `!!alert` | an `!!alert` call, with a choice of `message`, `warning`, `error`, `confirm`, `question` or `input` |
 
 ### Commands
 
-- `PML Uglify` will encrypt the pml file using a trivial encryption (for testing purposes).
+- **PML Uglify** obfuscates the current file with a simple reversible scheme, for testing only.
+  It does not support non-ASCII characters: files containing them give errors or unpredictable output.
 
-**`Important Known issue:`** This "encryption" type does not support utf-8 files. If you use any non-ASCII characters in the script this will result in an error and/or will produce unwanted/unpredictable results!
+## Known limitations
 
-### Code Completion
+- Variable suggestions are shown in lowercase (`!newName` is offered as `!newname`).
+- Completion and outline work on the current file only; definitions in other PMLLIB files are not known yet.
 
-- Basic code completion logic added
+## Planned
 
-## Release Notes
+- Indentation while typing, and a formatter (Format Document / Format Selection, optional format on save)
+- Snippets for every gadget type and common blocks (`do`, `if`, `handle`)
+- Go to definition, hover and references across PMLLIB folders
+- Diagnostics: unmatched blocks, file name vs definition name, unknown functions
 
-For a full list of changes please check `CHANGELOG.md`
+## Release notes
 
-### v0.2.0
+See [CHANGELOG.md](CHANGELOG.md).
 
-- Bump `eslint-utils` from 1.3.1 to 1.4.2
-- Added `Go to symbol` functionality, to navigate between methods in an opened file.
+## Development
 
----
+```
+npm install
+npm run compile    # type-check and bundle to dist/
+npm run lint
+npm test           # runs the tests in a downloaded copy of VS Code
+```
 
-### For more information
+Press **F5** in VS Code to start an Extension Development Host, then open a file from `test/fixtures/`.
+`npx @vscode/vsce package` builds a `.vsix` you can install with **Extensions: Install from VSIX...**.
+
+Contributions are welcome: please keep pull requests small, one topic each, with a test and a CHANGELOG entry.
+
+## More information
 
 - [Programmable Macro Language](https://en.wikipedia.org/wiki/Programmable_Macro_Language)
 - [Visual Studio Code](https://code.visualstudio.com/)
-
-**All contributions are welcomed!**
-
-### TO DO:
-
-- Check backward compatibility and update minimum requirements.
