@@ -12,11 +12,13 @@ import { PmlFormattingProvider } from './formatter';
 import { registerFormatOffer } from './formatOffer';
 import { DocumentWords } from './documentWords';
 import { registerFileTemplates } from './fileTemplates';
+import { registerMethodsList } from './methodsList';
 
 
 export function activate(Context: vscode.ExtensionContext) {
 
     registerFileTemplates(Context);
+    registerMethodsList(Context);
     registerProviders(Context);
     registerFormatOffer(Context);
     registerCommands(Context);
