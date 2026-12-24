@@ -11,10 +11,12 @@ import { PmlFoldingRangeProvider } from './folding';
 import { PmlFormattingProvider } from './formatter';
 import { registerFormatOffer } from './formatOffer';
 import { DocumentWords } from './documentWords';
+import { registerFileTemplates } from './fileTemplates';
 
 
 export function activate(Context: vscode.ExtensionContext) {
 
+    registerFileTemplates(Context);
     registerProviders(Context);
     registerFormatOffer(Context);
     registerCommands(Context);
