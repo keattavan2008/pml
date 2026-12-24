@@ -23,7 +23,7 @@ Supported file types: `.pmlfnc`, `.pmlobj`, `.pmlfrm`, `.pmlmac`, `.pmlcmd`, `.p
 
 - **Keywords** and general built-in methods.
 - **Variables** of the file you are editing, kept up to date as you type. Typing `!` lists only the variables (`!total`, `!items`, ...), spelled as written; `!!` lists the globals.
-- **Methods after `!this.`**: typing `!this.` lists the methods defined in the file, in any case (`!THIS.` too).
+- **After `!this.`**: typing `!this.` lists the methods, members, gadgets and frames defined in the file, in any case (`!THIS.` too). Gadgets inside frames are listed directly (`!this.items`), with their type beside them (`button`, `list`, `member is REAL`).
   This also works inside callback strings such as `callback |!this.apply()|`.
   Picking a method inserts the call, for example `rename()` with the cursor between the brackets.
 - No suggestions inside comments, and no keyword or variable suggestions inside strings.
