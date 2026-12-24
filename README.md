@@ -22,7 +22,7 @@ Supported file types: `.pmlfnc`, `.pmlobj`, `.pmlfrm`, `.pmlmac`, `.pmlcmd`, `.p
 ### Completion
 
 - **Keywords** and general built-in methods.
-- **Variables** of the file you are editing (`!total`, `!items`, ...), kept up to date as you type.
+- **Variables** of the file you are editing, kept up to date as you type. Typing `!` lists only the variables (`!total`, `!items`, ...), spelled as written; `!!` lists the globals.
 - **Methods after `!this.`**: typing `!this.` lists the methods defined in the file, in any case (`!THIS.` too).
   This also works inside callback strings such as `callback |!this.apply()|`.
   Picking a method inserts the call, for example `rename()` with the cursor between the brackets.
@@ -118,7 +118,6 @@ Tab then moves between the placeholders.
 
 ## Known limitations
 
-- Variable suggestions are shown in lowercase (`!newName` is offered as `!newname`).
 - Completion and outline work on the current file only; definitions in other PMLLIB files are not known yet.
 
 ## Planned
