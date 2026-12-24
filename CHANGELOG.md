@@ -14,6 +14,8 @@ All notable changes to the "pml" extension will be documented in this file.
 - The Outline is now a tree: objects show their members and methods; forms show their frames, gadgets, members and methods, with frames nested. Names no longer include parameter text, which is shown as detail instead, and each entry covers its whole block (#30).
 - A method picked after `!this.` inserts the call, such as `rename()` with the cursor between the brackets, instead of its parameter declarations (#30).
 - After `!this.`, members (`member .count is REAL`), gadgets and frames of the form or object are suggested too, next to its methods. Gadgets inside frames are listed directly, as PML reaches them (`!this.items`). The type shows beside each one: `member is REAL`, `button`, `list`, `frame`. (#47)
+- Words already typed in the file are suggested, like in Notepad++ (`PMLFileBrowser`, `exportResults`, ...), below keywords, variables and methods. Keywords, variables and words shorter than three letters are left out, and nothing is added after `!` or a dot (#31).
+- `!name` and `!!name` count as one word with their `!`: double-click selects the whole variable, and whole-word search and completion use the name as written (#31).
 - No keyword, variable or method suggestions inside comments (`--`, `$*`, `($ ... $)`). Inside strings, only `!this.` methods are suggested, for callbacks such as `|!this.apply()|` (#29).
 - Variable completions now come from the file being edited and follow your edits. Before, they were read once from whichever file was active at startup, and failed completely when none was (#26).
 - Methods of the current object or form are suggested after `!this.` (any case), and no longer appear everywhere else (#27).
