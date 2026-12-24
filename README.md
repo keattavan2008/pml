@@ -66,6 +66,29 @@ Folding follows PML blocks, not indentation:
 
 The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K Ctrl+0`) to see a file's structure at a glance.
 
+### Indentation and formatting
+
+- **While typing:** pressing Enter after a line that opens a block (`define`, `setup form`, `frame`, `if`, `else`,
+  `do`, `handle`, ...) indents the next line. Typing `endmethod`, `exit`, `endif`, `enddo`, `else`, ... moves the line
+  back.
+- **Format Document** (`Shift+Alt+F`) and **Format Selection** re-indent code by its blocks, with your tab or space
+  settings. Only the indentation changes: code, strings and comments stay exactly as written, and `($ ... $)`
+  comment contents and `$P` lines are not touched.
+- **Paste:** pasted code is re-indented to fit where you paste it.
+- **Old files:** when you open a file whose indentation doesn't follow its blocks, a notification offers to format it.
+  Nothing changes unless you choose **Format**; **Don't ask again** turns the offer off.
+- **On save:** off by default, so saving a small fix doesn't re-indent a whole legacy file. To turn it on for PML:
+
+  ```json
+  "[pml]": { "editor.formatOnSave": true }
+  ```
+
+| Setting | Default | |
+|---|---|---|
+| `pml.format.keywordCase` | `preserve` | Keyword case when formatting: `preserve`, `lower` (`define`, `endif`) or `upper` (`DEFINE`, `ENDIF`). Strings, comments, variables and method names are never changed. |
+| `pml.format.offerOnOpen` | `true` | Offer to format files whose indentation doesn't follow their blocks. |
+| `editor.formatOnPaste` | `true` for PML | Re-indent pasted code. |
+
 ### Editing
 
 - Typing `'` or `|` adds the closing quote, except inside comments and strings.
@@ -100,7 +123,6 @@ Tab then moves between the placeholders.
 
 ## Planned
 
-- Indentation while typing, and a formatter (Format Document / Format Selection, optional format on save)
 - Snippets for every gadget type and common blocks (`do`, `if`, `handle`)
 - Go to definition, hover and references across PMLLIB folders
 - Diagnostics: unmatched blocks, file name vs definition name, unknown functions
