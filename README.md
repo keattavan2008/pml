@@ -111,6 +111,21 @@ Tab then moves between the placeholders.
 | `using namespace` | a `using namespace` line, with a choice of common AVEVA .NET namespaces |
 | `!!alert` | an `!!alert` call, with a choice of `message`, `warning`, `error`, `confirm`, `question` or `input` |
 
+Blocks and gadgets have the PML keyword as prefix and use `|...|` strings:
+
+| Prefix | Inserts |
+|---|---|
+| `if`, `ifelse`, `ifelseif`, `elseif` | `if (…) then … endif`, with `else`, with `elseif` and `else`, or an `elseif` branch |
+| `do`, `doindices`, `dofrom`, `doby`, `doloop` | `do !item values !items`, `indices`, `from 1 to 10`, `from … to … by`, or a loop with `break if` |
+| `skip`, `break` | `skip if (…)`, `break if (…)` |
+| `handle`, `handlecode`, `handleelse`, `elsehandle` | `handle any`, `handle (41, 12)`, with `elsehandle any`, or an `elsehandle` branch |
+| `method`, `function`, `member`, `return` | `define method … endmethod`, `define function … endfunction`, `member .name is TYPE`, `return` |
+| `button`, `buttoncontrol` | a button with a callback, or an OK/APPLY/CANCEL/RESET/HELP button |
+| `toggle`, `text`, `textpane`, `option`, `combo`, `list`, `listmultiple`, `paragraph`, `container` | the gadget, with a callback where it has one |
+| `frame`, `tabset` | `frame … exit`, or a tabset frame with one page |
+
+To put existing lines inside a block, select them and run **Surround With** from the Command Palette, then pick `if`, `do`, `handle` or `frame`.
+
 ### Commands
 
 - **PML Uglify** obfuscates the current file with a simple reversible scheme, for testing only.
@@ -122,7 +137,7 @@ Tab then moves between the placeholders.
 
 ## Planned
 
-- Snippets for every gadget type and common blocks (`do`, `if`, `handle`)
+- Snippets for radio groups, sliders, menus and popups; templates for new function, object and form files
 - Go to definition, hover and references across PMLLIB folders
 - Diagnostics: unmatched blocks, file name vs definition name, unknown functions
 
