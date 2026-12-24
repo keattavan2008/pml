@@ -13,6 +13,7 @@ All notable changes to the "pml" extension will be documented in this file.
 - Requires VS Code 1.85 or later.
 - The extension is now bundled into a single file, so the installed package is smaller.
 - Development: TypeScript 5, ESLint instead of tslint, esbuild bundling, extension tests with `@vscode/test-cli`, and GitHub Actions CI (#32).
+- The extension now activates only when a PML file is opened or the `PML Uglify` command runs, instead of at every VS Code startup (#25).
 
 ## [0.2.0]
 
