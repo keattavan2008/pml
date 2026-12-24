@@ -107,6 +107,11 @@
         "command": "pml.insertHeader",
         "title": "Insert Header",
         "category": "PML"
+      },
+      {
+        "command": "pml.updateMethodsList",
+        "title": "Update Methods List",
+        "category": "PML"
       }
     ],
     "breakpoints": [
@@ -163,6 +168,14 @@
       "[pml]": {
         "editor.formatOnPaste": true
       }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "pml.updateMethodsList",
+          "when": "editorLangId == pml"
+        }
+      ]
     }
   },
   "scripts": {
