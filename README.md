@@ -96,6 +96,30 @@ The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K
 - **Toggle Line Comment** (`Ctrl+/`) uses `--`; **Toggle Block Comment** (`Shift+Alt+A`) uses `($ ... $)`.
 - Double-click selects a whole variable with its `!` or `!!`, and whole-word search treats `!name` as one word.
 
+### New files and headers
+
+Create an empty PML file wherever you keep it (Explorer → New File), and it fills itself with a header and a skeleton named after the file:
+
+| File | Skeleton |
+|---|---|
+| `mytool.pmlfrm` | `layout form !!mytool dialog resizable … exit` and its constructor `define method .mytool()` |
+| `pipedata.pmlobj` | `define object pipedata` with a member, and its constructor |
+| `countitems.pmlfnc` | `define function !!countitems()` |
+| other PML files | the header only |
+
+Tab moves through the description and the placeholders; Ctrl+Z removes it all. Turn it off with `pml.newFile.template`.
+
+The header follows AVEVA's PMLLIB files: copyright, file, type, author, date and description.
+
+| Setting | Default | Description |
+|---|---|---|
+| `pml.header.company` | (empty) | Company for the copyright line. Empty: no copyright line. |
+| `pml.header.author` | (empty) | Author. Empty: your Windows user name. |
+
+A team can use its own header: put it in `.vscode/pml-header.txt` in the workspace folder, with the fields `${author}`, `${company}`, `${file}`, `${type}`, `${date}`, `${year}` and `${description}`.
+
+To add the header to an existing file, type `header` at the start of a line or run **PML: Insert Header**.
+
 ### Snippets
 
 Type a prefix and pick the snippet from the suggestion list (or press Tab with `"editor.tabCompletion": "on"`).
@@ -139,7 +163,8 @@ To put existing lines inside a block, select them and run **Surround With** from
 
 ## Planned
 
-- Snippets for radio groups, sliders, menus and popups; templates for new function, object and form files
+- Snippets for radio groups, sliders, menus and popups
+- **PML: Update Methods List**: the "Methods defined" table at the top of forms and objects
 - Go to definition, hover and references across PMLLIB folders
 - Diagnostics: unmatched blocks, file name vs definition name, unknown functions
 
