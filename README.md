@@ -26,6 +26,7 @@ Supported file types: `.pmlfnc`, `.pmlobj`, `.pmlfrm`, `.pmlmac`, `.pmlcmd`, `.p
 - **After `!this.`**: typing `!this.` lists the methods, members, gadgets and frames defined in the file, in any case (`!THIS.` too). Gadgets inside frames are listed directly (`!this.items`), with their type beside them (`button`, `list`, `member is REAL`).
   This also works inside callback strings such as `callback |!this.apply()|`.
   Picking a method inserts the call, for example `rename()` with the cursor between the brackets.
+- **Words already in the file**, as in Notepad++ (`PMLFileBrowser`, `exportResults`, ...), listed below the rest.
 - No suggestions inside comments, and no keyword or variable suggestions inside strings.
 
 ### Outline and navigation
@@ -93,6 +94,7 @@ The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K
 
 - Typing `'` or `|` adds the closing quote, except inside comments and strings.
 - **Toggle Line Comment** (`Ctrl+/`) uses `--`; **Toggle Block Comment** (`Shift+Alt+A`) uses `($ ... $)`.
+- Double-click selects a whole variable with its `!` or `!!`, and whole-word search treats `!name` as one word.
 
 ### Snippets
 
