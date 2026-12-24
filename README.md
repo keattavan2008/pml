@@ -53,7 +53,7 @@ the file as a tree:
 Folding follows PML blocks, not indentation:
 
 - `define` ... `endmethod` / `endfunction` / `endobject`
-- `setup form` ... `exit` and `frame` ... `exit`
+- `layout form` (E3D) or `setup form` (PDMS) ... `exit` and `frame` ... `exit`
 - `if`, `do` and `handle` blocks, with each `elseif`, `else` and `elsehandle` branch folding on its own
 - `($ ... $)` comments and runs of `--` comment lines
 - your own regions:
@@ -69,7 +69,7 @@ The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K
 
 ### Indentation and formatting
 
-- **While typing:** pressing Enter after a line that opens a block (`define`, `setup form`, `frame`, `if`, `else`,
+- **While typing:** pressing Enter after a line that opens a block (`define`, `layout form`, `setup form`, `frame`, `if`, `else`,
   `do`, `handle`, ...) indents the next line. Typing `endmethod`, `exit`, `endif`, `enddo`, `else`, ... moves the line
   back.
 - **Format Document** (`Shift+Alt+F`) and **Format Selection** re-indent code by its blocks, with your tab or space
