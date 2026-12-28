@@ -96,6 +96,27 @@ The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K
 - **Toggle Line Comment** (`Ctrl+/`) uses `--`; **Toggle Block Comment** (`Shift+Alt+A`) uses `($ ... $)`.
 - Double-click selects a whole variable with its `!` or `!!`, and whole-word search treats `!name` as one word.
 
+### Error descriptions
+
+Press Enter after `handle (54, 25)` and the message is added as a comment, so the code explains itself:
+
+```
+handle (54, 25) $* <the product's message for 54,25>
+```
+
+Hover over a code to read the full message. **PML: Add Error Descriptions** does every `handle` line of a file at once; existing `$*` comments are left alone.
+
+The messages come from **your own installation** (none are shipped with the extension). Set it up once per product version:
+
+1. Run **PML: Save Error List Export Macro** and save the macro (default `%USERPROFILE%\.pml\pml-export-messages.pmlmac`).
+2. In E3D, UE or Admin, run it from the command window: `$m/C:/Users/<you>/.pml/pml-export-messages.pmlmac`.
+   It writes `%USERPROFILE%\.pml\messages.txt`, which the extension reads.
+
+| Setting | Default | Description |
+|---|---|---|
+| `pml.errorMessages.path` | (empty) | The exported list. Empty: `%USERPROFILE%\.pml\messages.txt`. Point it at a shared file to use one list for a team. |
+| `pml.errorMessages.comment` | `true` | Add the comment when Enter is pressed after a `handle` line. |
+
 ### New files and headers
 
 Create an empty PML file wherever you keep it (Explorer → New File), and it fills itself with a header and a skeleton named after the file:
