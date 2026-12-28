@@ -96,6 +96,32 @@ The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K
 - **Toggle Line Comment** (`Ctrl+/`) uses `--`; **Toggle Block Comment** (`Shift+Alt+A`) uses `($ ... $)`.
 - Double-click selects a whole variable with its `!` or `!!`, and whole-word search treats `!name` as one word.
 
+### PML.NET classes
+
+Suggestions for the .NET classes your team calls from PML come from a file you keep in your repo (no AVEVA catalogue is shipped):
+
+1. Run **PML: Create .NET Methods File**. It creates `.vscode/pml-dotnet.json` with one made-up example; VS Code checks the entries as you type.
+2. List your namespaces, classes, methods (parameters, return type) and properties, and save.
+
+```json
+{
+  "namespaces": [{
+    "name": "MyCompany.Tools",
+    "classes": [{
+      "name": "ReportWriter",
+      "methods": [{ "name": "Open", "parameters": [{ "name": "path", "type": "STRING" }], "returns": "BOOLEAN" }],
+      "properties": [{ "name": "LineCount", "type": "REAL" }]
+    }]
+  }]
+}
+```
+
+Then you get the namespaces in `using namespace '…'`, the classes after `object `, and the methods and properties after `!rw.` (for `!rw = object ReportWriter()`) or `!this.writer.` (for `member .writer is ReportWriter`), with signatures such as `Open(path is STRING) is BOOLEAN`.
+
+| Setting | Default | Description |
+|---|---|---|
+| `pml.dotnet.files` | `[]` | More methods files, such as one shared team file. Absolute paths, or relative to the workspace folder. |
+
 ### Error descriptions
 
 Press Enter after `handle (54, 25)` and the message is added as a comment, so the code explains itself:
