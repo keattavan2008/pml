@@ -122,6 +122,11 @@
         "command": "pml.saveErrorExportMacro",
         "title": "Save Error List Export Macro",
         "category": "PML"
+      },
+      {
+        "command": "pml.createDotnetFile",
+        "title": "Create .NET Methods File",
+        "category": "PML"
       }
     ],
     "breakpoints": [
@@ -183,6 +188,15 @@
           "default": true,
           "scope": "resource",
           "markdownDescription": "Press Enter after `handle (54, 25)` to add the message as a comment: `handle (54, 25) $* design elements not found`. Needs the exported message list."
+        },
+        "pml.dotnet.files": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "More .NET methods files besides `.vscode/pml-dotnet.json`, such as a shared team file. Paths are absolute or relative to the workspace folder. Create one with **PML: Create .NET Methods File**."
         }
       }
     },
@@ -202,7 +216,16 @@
           "when": "editorLangId == pml"
         }
       ]
-    }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "pml-dotnet.json",
+          "*.pml-dotnet.json"
+        ],
+        "url": "./schemas/pml-dotnet.schema.json"
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run package",
