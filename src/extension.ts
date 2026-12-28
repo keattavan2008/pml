@@ -13,12 +13,14 @@ import { registerFormatOffer } from './formatOffer';
 import { DocumentWords } from './documentWords';
 import { registerFileTemplates } from './fileTemplates';
 import { registerMethodsList } from './methodsList';
+import { registerErrorMessages } from './errorMessages';
 
 
 export function activate(Context: vscode.ExtensionContext) {
 
     registerFileTemplates(Context);
     registerMethodsList(Context);
+    registerErrorMessages(Context);
     registerProviders(Context);
     registerFormatOffer(Context);
     registerCommands(Context);

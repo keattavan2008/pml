@@ -112,6 +112,16 @@
         "command": "pml.updateMethodsList",
         "title": "Update Methods List",
         "category": "PML"
+      },
+      {
+        "command": "pml.addErrorDescriptions",
+        "title": "Add Error Descriptions",
+        "category": "PML"
+      },
+      {
+        "command": "pml.saveErrorExportMacro",
+        "title": "Save Error List Export Macro",
+        "category": "PML"
       }
     ],
     "breakpoints": [
@@ -161,6 +171,18 @@
           "default": "",
           "scope": "resource",
           "markdownDescription": "Author for the file header. Empty: your Windows user name. A team can replace the whole header with `.vscode/pml-header.txt` in the workspace folder, using `${author}`, `${company}`, `${file}`, `${type}`, `${date}`, `${year}` and `${description}`."
+        },
+        "pml.errorMessages.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "markdownDescription": "The message list exported by **PML: Save Error List Export Macro** (run the macro once in E3D, UE or Admin). Empty: `%USERPROFILE%\\.pml\\messages.txt`. No AVEVA texts are shipped with the extension."
+        },
+        "pml.errorMessages.comment": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Press Enter after `handle (54, 25)` to add the message as a comment: `handle (54, 25) $* design elements not found`. Needs the exported message list."
         }
       }
     },
@@ -173,6 +195,10 @@
       "commandPalette": [
         {
           "command": "pml.updateMethodsList",
+          "when": "editorLangId == pml"
+        },
+        {
+          "command": "pml.addErrorDescriptions",
           "when": "editorLangId == pml"
         }
       ]
