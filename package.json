@@ -175,6 +175,31 @@
           "scope": "resource",
           "markdownDescription": "Author for the file header. Empty: your Windows user name. A team can replace the whole header with `.vscode/pml-header.txt` in the workspace folder, using `${author}`, `${company}`, `${file}`, `${type}`, `${date}`, `${year}` and `${description}`."
         },
+        "pml.pmllib.paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [],
+          "scope": "machine-overridable",
+          "markdownDescription": "PMLLIB folders whose functions, objects and forms are suggested in every PML file, with hover and **Go to Definition**. One folder per entry, or several separated by `;` as in AVEVA's `PMLLIB` variable (`%PMLLIB%` works too). Subfolders are included; `%VARIABLE%` is expanded. The folders open in VS Code are always read too. Example: `[\"\\\\server\\share\\PMLLIB\", \"C:\\Work\\PMLLIB\"]`."
+        },
+        "pml.pmllib.otherModules": {
+          "type": "string",
+          "enum": ["last", "hide"],
+          "enumDescriptions": [
+            "Suggest every module: the module of the current file first, then the shared modules, then the others.",
+            "Suggest only the module of the current file and the shared modules. Files in no module (untitled) still get everything."
+          ],
+          "default": "last",
+          "scope": "resource",
+          "markdownDescription": "Library functions, objects and forms of other modules than the current file's. A module is the folder above `Forms`, `Functions`, `Objects` or `Commands`, as in AVEVA's PMLLIB (`design\\functions\\…` is module `design`). Hover and Go to Definition always work for every module."
+        },
+        "pml.pmllib.sharedModules": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["common"],
+          "scope": "resource",
+          "markdownDescription": "Modules suggested in every file, right after the current file's module, also with `pml.pmllib.otherModules` set to `hide`. Add your team's own module here. One per entry, or several separated by `;` or `,`."
+        },
         "pml.errorMessages.path": {
           "type": "string",
           "default": "",

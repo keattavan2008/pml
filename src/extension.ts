@@ -16,6 +16,7 @@ import { registerMethodsList } from './methodsList';
 import { registerErrorMessages } from './errorMessages';
 import { registerDotnet } from './dotnet';
 import { GadgetCompletions } from './gadgets';
+import { registerPmlLibrary } from './pmllib';
 
 
 export function activate(Context: vscode.ExtensionContext) {
@@ -41,6 +42,7 @@ function registerProviders(Context: vscode.ExtensionContext) {
     subscriptions.push(langs.registerCompletionItemProvider("pml", onlyIn(['code'], new VariableMethods()), '!'));
     subscriptions.push(langs.registerCompletionItemProvider("pml", onlyIn(['code'], new DocumentWords())));
     subscriptions.push(langs.registerCompletionItemProvider("pml", new GadgetCompletions(), ' '));
+    registerPmlLibrary(Context);
     subscriptions.push(langs.registerDocumentSymbolProvider("pml", new PmlDocumentSymbolProvider()));
     subscriptions.push(langs.registerFoldingRangeProvider("pml", new PmlFoldingRangeProvider()));
     const formatter = new PmlFormattingProvider();
