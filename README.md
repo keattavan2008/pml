@@ -122,6 +122,23 @@ Then you get the namespaces in `using namespace '…'`, the classes after `objec
 |---|---|---|
 | `pml.dotnet.files` | `[]` | More methods files, such as one shared team file. Absolute paths, or relative to the workspace folder. |
 
+### PMLLIB: functions, objects and forms from your library
+
+List your PMLLIB folders in `pml.pmllib.paths`: one per entry, or several separated by `;` as in AVEVA's `PMLLIB` variable (`"%PMLLIB%"` reads the variable itself). Subfolders are included; `%VARIABLE%` is expanded. They are read in the background, together with the folders open in VS Code, and followed when files change. Then, in any PML file:
+
+- `!!` suggests the global functions (with their arguments and return type) and forms.
+- `object ` and `is ` suggest the object types; `object NAME` inserts `NAME()`.
+- `!!form.` suggests the form's methods, members and gadgets; `!x.` does the same for a variable of a library object (`!x = object NAME()` or `!x is NAME`).
+- Hover shows the definition, the comment above it and its file; **Go to Definition** (F12 or Ctrl+click) opens it.
+
+Suggestions are grouped by **module**: the folder above `Forms`, `Functions`, `Objects` or `Commands`, as in AVEVA's PMLLIB (`design\functions\…` is module `design`). The module is shown beside each suggestion. The current file's module comes first, then the modules in `pml.pmllib.sharedModules` (default `common`), then the rest. Set `pml.pmllib.otherModules` to `hide` to suggest only the current and shared modules; an untitled file, which is in no module, still gets everything. Hover and Go to Definition work for every module.
+
+For a team, put the setting in the workspace's `.vscode/settings.json`:
+
+```json
+{ "pml.pmllib.paths": ["\\\\server\\share\\PMLLIB"] }
+```
+
 ### Error descriptions
 
 Press Enter after `handle (54, 25)` and the message is added as a comment, so the code explains itself:
@@ -228,12 +245,12 @@ To put existing lines inside a block, select them and run **Surround With** from
 
 ## Known limitations
 
-- Completion and outline work on the current file only; definitions in other PMLLIB files are not known yet.
+- Definitions from other files come from the PMLLIB folders and the open workspace only (`pml.pmllib.paths`).
 
 ## Planned
 
 - Snippets for menus and popups
-- Go to definition, hover and references across PMLLIB folders
+- Find all references across PMLLIB folders
 - Diagnostics: unmatched blocks, file name vs definition name, unknown functions
 
 ## Release notes
