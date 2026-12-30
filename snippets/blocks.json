@@ -168,5 +168,14 @@
             "return ${1:!result}"
         ],
         "description": "Return a value from a function or method"
+    },
+    "frame": {
+        "prefix": "frame",
+        "body": [
+            "frame .${1:name} |${2:Title}|",
+            "\t${TM_SELECTED_TEXT}$0",
+            "exit"
+        ],
+        "description": "Frame … exit (also for Surround With)"
     }
 }

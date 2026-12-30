@@ -184,7 +184,7 @@ Tab then moves between the placeholders.
 | `using namespace` | a `using namespace` line, with a choice of common AVEVA .NET namespaces |
 | `!!alert` | an `!!alert` call, with a choice of `message`, `warning`, `error`, `confirm`, `question` or `input` |
 
-Blocks and gadgets have the PML keyword as prefix and use `|...|` strings:
+Blocks have the PML keyword as prefix and use `|...|` strings:
 
 | Prefix | Inserts |
 |---|---|
@@ -193,9 +193,24 @@ Blocks and gadgets have the PML keyword as prefix and use `|...|` strings:
 | `skip`, `break` | `skip if (…)`, `break if (…)` |
 | `handle`, `handlecode`, `handleelse`, `elsehandle` | `handle any`, `handle (41, 12)`, with `elsehandle any`, or an `elsehandle` branch |
 | `method`, `function`, `member`, `return` | `define method … endmethod`, `define function … endfunction`, `member .name is TYPE`, `return` |
-| `button`, `buttoncontrol` | a button with a callback, or an OK/APPLY/CANCEL/RESET/HELP button |
-| `toggle`, `text`, `textpane`, `option`, `combo`, `list`, `listmultiple`, `paragraph`, `container` | the gadget, with a callback where it has one |
-| `frame`, `tabset` | `frame … exit`, or a tabset frame with one page |
+| `frame` | `frame … exit` |
+
+### Gadgets
+
+Inside a form (`layout form` or `setup form` … `exit`), typing a gadget keyword at the start of a line offers that gadget, in the case of `pml.format.keywordCase` (`Button` with `pascal`, `BUTTON` with `upper`):
+
+| Prefix | Inserts |
+|---|---|
+| `button` | `button`, `button full` (position, callback, tooltip, anchor, colour, size), `button control` (OK/Apply/Cancel/Reset/Help), `button toggle`, `button linklabel`, `button form` |
+| `toggle`, `rtoggle` | basic and `full` (tag width, position, callback, tooltip, states) |
+| `radiogroup` | a frame with radio buttons |
+| `option`, `combo`, `list`, `selector` | basic and `full`; `list columns` |
+| `text` | basic, `full`, `text format` (with a FORMAT object), `text password` |
+| `textpane`, `paragraph`, `slider`, `numericinput` | basic and `full`; `paragraph pixmap` |
+| `line`, `container` | a line, a .NET control container |
+| `frame` | `frame full`, `frame tabset`, `frame panel`, `frame foldup`, `frame toolbar` |
+
+Then, on the gadget line, typing a space lists the attributes that gadget accepts and that are not on the line yet, each with placeholders: `At` (below or right of the previous gadget, below a named gadget, x y, corner of the form), `Callback` (simple or open), `Tooltip`, `Anchor`, `Dock`, `Background`, `Pixmap`, `TagWidth`, `Width`/`Height`, `States`, `Is`, `Format`, `Range`, `Step`, `Value`, `OK`/`Cancel`… Only attributes that may follow the ones before the cursor are offered: AVEVA's syntax graphs fix their order, for example a button's `Callback` comes before its size and `OK` comes last. Build any combination by adding attributes one by one.
 
 To put existing lines inside a block, select them and run **Surround With** from the Command Palette, then pick `if`, `do`, `handle` or `frame`.
 
@@ -215,7 +230,7 @@ To put existing lines inside a block, select them and run **Surround With** from
 
 ## Planned
 
-- Snippets for radio groups, sliders, menus and popups
+- Snippets for menus and popups
 - Go to definition, hover and references across PMLLIB folders
 - Diagnostics: unmatched blocks, file name vs definition name, unknown functions
 

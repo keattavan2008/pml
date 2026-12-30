@@ -61,7 +61,13 @@ const PASCAL_FORM_WORDS = new Map([
 	'Fill', 'Left', 'Right', 'Top', 'Bottom', 'All', 'None', 'Lines', 'Columns', 'Multiple', 'Single', 'Pixmap',
 	'Tag', 'NoBox', 'Scroll', 'Default', 'Cancel', 'Ok', 'Apply', 'Reset', 'Help', 'LinkLabel', 'Popup',
 	// layout
-	'Path', 'Up', 'Down', 'HDistance', 'VDistance', 'HDist', 'VDist', 'HAlign', 'VAlign',
+	'Path', 'Up', 'Down', 'HDistance', 'VDistance', 'HDist', 'VDist', 'HAlign', 'VAlign', 'Centre',
+	// gadget options (AVEVA gadget syntax graphs)
+	'TagWidth', 'TagWid', 'States', 'NoReselect', 'NoResel', 'ZeroSelection', 'ZeroSel', 'NoEcho', 'Format', 'FixChars',
+	'Aspect', 'Length', 'Vertical', 'Vert', 'Horizontal', 'Horiz', 'Range', 'Step', 'Value', 'Val', 'Ndp', 'Database',
+	'Members', 'Owners', 'Auto', 'Indent', 'Background', 'Panel', 'FoldUpPanel', 'Xcen', 'Ycen', 'Min', 'Cen', 'Max',
+	// form options
+	'BlockingDialog', 'Float', 'NoQuit', 'NoAlign', 'AutoAlign', 'NoPadding', 'VarChars',
 ].map(word => [word.toLowerCase(), word]));
 const WORD_PATTERN = /(?<![!.$\w])[A-Za-z]+(?!\w)/g;
 
