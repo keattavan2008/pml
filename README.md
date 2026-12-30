@@ -130,7 +130,9 @@ Press Enter after `handle (54, 25)` and the message is added as a comment, so th
 handle (54, 25) $* <the product's message for 54,25>
 ```
 
-Hover over a code to read the full message. **PML: Add Error Descriptions** does every `handle` line of a file at once; existing `$*` comments are left alone.
+Change the codes of a described line, for example `(54, 25)` to `(41, 12)`, and the description is replaced at once; no need to press Enter again or delete the old text. Only descriptions the extension wrote are replaced: a `$*` comment you typed yourself is left alone. While a number is half typed and has no message, the old description stays until the code is complete.
+
+Hover over a code to read the full message. **PML: Add Error Descriptions** does every `handle` line of a file at once, and also corrects descriptions that no longer match their codes.
 
 The messages come from **your own installation** (none are shipped with the extension). Set it up once per product version:
 

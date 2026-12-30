@@ -45,26 +45,83 @@ export function handleCodes(line: string): [number, number][] | undefined {
 	return match ? [...match[2].matchAll(CODE)].map(code => [Number(code[1]), Number(code[2])]) : undefined;
 }
 
-/** `handle (54, 25)` → `handle (54, 25) $* design elements not found`; undefined when nothing is known. */
-export function describeLine(line: string, messages: Messages): string | undefined {
-	const codes = handleCodes(line);
-	if (!codes) {
-		return undefined;
-	}
+/** A handle line with codes, and its `$*` comment if it has one. Group 1: up to the last code; group 3: the comment. */
+const HANDLE_WITH_COMMENT = /^(\s*(?:else)?handle\s*(?:\(\s*\d+\s*,\s*\d+\s*\)\s*,?\s*)*\(\s*\d+\s*,\s*\d+\s*\))\s*(\$\*\s*(.*?))?\s*$/i;
+
+const normalise = (text: string) => text.replace(/\s+/g, ' ').trim();
+
+/** Every message text as written in a comment, per message list. */
+const commentTexts = new WeakMap<Messages, Set<string>>();
+
+/** The comment that describes the codes; undefined when none of them has a text. */
+function describeCodes(codes: [number, number][], messages: Messages): string | undefined {
 	// Some messages have no text in AVEVA's list: nothing to write for those.
 	const known = codes.filter(([module, number]) => messages.get(key(module, number)));
 	if (known.length === 0) {
 		return undefined;
 	}
 	const texts = known.map(([module, number]) => {
-		const text = messages.get(key(module, number))!.replace(/\s+/g, ' ');
+		const text = normalise(messages.get(key(module, number))!);
 		return codes.length > 1 ? `${module},${number}: ${text}` : text;
 	});
 	let comment = texts.join('; ');
 	if (comment.length > MAX_COMMENT) {
 		comment = comment.substring(0, MAX_COMMENT - 1).trimEnd() + '…';
 	}
-	return `${line.trimEnd()} $* ${comment}`;
+	return comment;
+}
+
+/**
+ * Whether a comment is a description written by this extension (for any codes), so it may be replaced. A comment
+ * typed by the user is never changed.
+ */
+export function isDescription(comment: string, messages: Messages): boolean {
+	let texts = commentTexts.get(messages);
+	if (!texts) {
+		texts = new Set([...messages.values()].map(normalise).filter(text => text));
+		commentTexts.set(messages, texts);
+	}
+	const known = texts;
+	const truncated = comment.endsWith('…');
+	const matches = (text: string, piece: string, last: boolean) =>
+		text === piece || (last && truncated && text.startsWith(piece.replace(/…$/, '').trimEnd()));
+
+	const pieces = comment.split('; ');
+	const coded = pieces.map(piece => /^(\d+),(\d+): (.*)$/.exec(piece));
+	if (coded.every(match => match)) {
+		return coded.every((match, index) =>
+			matches(normalise(messages.get(key(match![1], match![2])) ?? ''), match![3], index === pieces.length - 1));
+	}
+	return truncated ? [...known].some(text => matches(text, comment, true)) : known.has(comment);
+}
+
+/**
+ * The new text of a handle line: its description added, or its old description replaced when the codes changed.
+ * `start` is where the line changes (after the last code). Undefined when the line stays as it is: no codes with a
+ * text, a comment typed by the user, or a description that is already right.
+ */
+export function describeChange(line: string, messages: Messages, onlyUpdate = false): { start: number; text: string } | undefined {
+	const match = HANDLE_WITH_COMMENT.exec(line);
+	if (!match || /^\s*-/.test(line)) {
+		return undefined;
+	}
+	const old = match[3];
+	if (old === undefined ? onlyUpdate : !isDescription(old, messages)) {
+		return undefined;
+	}
+	const codes = [...match[1].matchAll(CODE)].map(code => [Number(code[1]), Number(code[2])] as [number, number]);
+	const comment = describeCodes(codes, messages);
+	// Codes without a text (also while a number is being typed) keep the old description.
+	if (!comment || comment === old) {
+		return undefined;
+	}
+	return { start: match[1].length, text: ` $* ${comment}` };
+}
+
+/** `handle (54, 25)` → `handle (54, 25) $* design elements not found`; undefined when nothing changes. */
+export function describeLine(line: string, messages: Messages): string | undefined {
+	const change = describeChange(line, messages);
+	return change ? line.substring(0, change.start) + change.text : undefined;
 }
 
 /** The macro that exports the messages to `target`. Our own code; it contains no AVEVA texts. */
@@ -131,7 +188,8 @@ class MessageStore {
 export function registerErrorMessages(context: vscode.ExtensionContext): void {
 	const store = new MessageStore();
 
-	const describeLines = (document: vscode.TextDocument, lineNumbers: number[]): vscode.WorkspaceEdit | undefined => {
+	/** Adds or updates descriptions; only the text after the last code changes, so the cursor stays where it is. */
+	const describeLines = (document: vscode.TextDocument, lineNumbers: number[], onlyUpdate = false): vscode.WorkspaceEdit | undefined => {
 		const messages = store.get();
 		if (messages.size === 0) {
 			return undefined;
@@ -140,9 +198,9 @@ export function registerErrorMessages(context: vscode.ExtensionContext): void {
 		let changes = 0;
 		for (const lineNumber of lineNumbers) {
 			const line = document.lineAt(lineNumber);
-			const described = describeLine(line.text, messages);
-			if (described) {
-				edit.replace(document.uri, line.range, described);
+			const change = describeChange(line.text, messages, onlyUpdate);
+			if (change) {
+				edit.replace(document.uri, new vscode.Range(lineNumber, change.start, lineNumber, line.text.length), change.text);
 				changes++;
 			}
 		}
@@ -150,7 +208,7 @@ export function registerErrorMessages(context: vscode.ExtensionContext): void {
 	};
 
 	context.subscriptions.push(
-		// Enter at the end of a handle line adds the description to it.
+		// Enter at the end of a handle line adds its description; editing the codes of a described line updates it.
 		vscode.workspace.onDidChangeTextDocument(event => {
 			const document = event.document;
 			if (document.languageId !== 'pml' || event.contentChanges.length !== 1
@@ -158,10 +216,12 @@ export function registerErrorMessages(context: vscode.ExtensionContext): void {
 				return;
 			}
 			const change = event.contentChanges[0];
-			if (!/^\r?\n[ \t]*$/.test(change.text)) {
-				return;
+			let edit: vscode.WorkspaceEdit | undefined;
+			if (/^\r?\n[ \t]*$/.test(change.text)) {
+				edit = describeLines(document, [change.range.start.line]);
+			} else if (!/[\r\n]/.test(change.text) && change.range.isSingleLine) {
+				edit = describeLines(document, [change.range.start.line], true);
 			}
-			const edit = describeLines(document, [change.range.start.line]);
 			if (edit) {
 				void vscode.workspace.applyEdit(edit);
 			}
@@ -199,7 +259,7 @@ export function registerErrorMessages(context: vscode.ExtensionContext): void {
 			if (edit) {
 				await vscode.workspace.applyEdit(edit);
 			} else {
-				void vscode.window.showInformationMessage('PML: no handle line without a description, with codes in the message list.');
+				void vscode.window.showInformationMessage('PML: every handle line with codes in the message list is already described.');
 			}
 		}),
 
