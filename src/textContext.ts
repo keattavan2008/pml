@@ -128,3 +128,13 @@ export function codeOnly(lines: readonly string[]): string[] {
 		return Array.from(text, (char, i) => scanned.chars[i] === 'code' ? char : ' ').join('');
 	});
 }
+
+/** Returns the lines with every comment character replaced by a space; strings are kept. Positions stay the same. */
+export function withoutComments(lines: readonly string[]): string[] {
+	let inBlockComment = false;
+	return lines.map(text => {
+		const scanned = scanLine(text, inBlockComment);
+		inBlockComment = scanned.inBlockComment;
+		return Array.from(text, (char, i) => scanned.chars[i] === 'comment' ? ' ' : char).join('');
+	});
+}
