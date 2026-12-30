@@ -86,7 +86,7 @@ The closing line stays visible when a block is folded. Use **Fold All** (`Ctrl+K
 
 | Setting | Default | |
 |---|---|---|
-| `pml.format.keywordCase` | `preserve` | Keyword case when formatting: `preserve`, `lower` (`define`, `endif`) or `upper` (`DEFINE`, `ENDIF`). Strings, comments, variables and method names are never changed. |
+| `pml.format.keywordCase` | `preserve` | Keyword case when formatting: `preserve`, `lower` (`define`, `endif`), `upper` (`DEFINE`, `ENDIF`) or `pascal`. Strings and comments are never changed. `pascal` writes keywords and types in PascalCase (`Define Method`, `EndIf`, `Is String`) and operators in lowercase (`and`, `eq`). It also writes every variable as at its first use and every method as in its `define method`, so `!siteName` written once is `!siteName` everywhere. Methods of `!this` are also corrected in callback strings. Inside a form definition (`layout form` … `exit`) gadgets, form and gadget attributes and layout words are written in PascalCase too (`Button`, `TextPane`, `Callback`, `Tooltip`, `Width`, `Anchor`, `InitCall`, `Path Down`); `Show`, `Hide` and `Kill` anywhere. |
 | `pml.format.offerOnOpen` | `true` | Offer to format files whose indentation doesn't follow their blocks. |
 | `editor.formatOnPaste` | `true` for PML | Re-indent pasted code. |
 

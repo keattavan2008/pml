@@ -142,16 +142,18 @@
           "enum": [
             "preserve",
             "lower",
-            "upper"
+            "upper",
+            "pascal"
           ],
           "enumDescriptions": [
             "Leave keywords as written.",
             "Write keywords in lowercase: define, endmethod, if.",
-            "Write keywords in uppercase: DEFINE, ENDMETHOD, IF."
+            "Write keywords in uppercase: DEFINE, ENDMETHOD, IF.",
+            "PascalCase keywords and types (Define Method, EndIf, Is String), lowercase operators (and, eq); each variable written as at its first use, each method as in its define method; in forms also gadgets and their attributes (Button, Callback, Width)."
           ],
           "default": "preserve",
           "scope": "resource",
-          "description": "Case of PML keywords when formatting. Strings, comments, variables and method names are never changed."
+          "description": "Case of PML keywords when formatting. Strings and comments are never changed. Variables and method names are only changed by pascal, to their own spelling."
         },
         "pml.format.offerOnOpen": {
           "type": "boolean",
