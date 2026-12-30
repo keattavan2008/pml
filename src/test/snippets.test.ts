@@ -17,7 +17,7 @@ function load(file: string): [string, Snippet][] {
 }
 
 /** The text a snippet inserts when every placeholder keeps its default (or first choice). */
-function expand(body: string[]): string[] {
+export function expand(body: string[]): string[] {
 	let text = body.join('\n')
 		.replace(/\$\{TM_SELECTED_TEXT\}/g, '')
 		.replace(/\$TM_FILENAME_BASE/g, 'sample');
@@ -37,7 +37,7 @@ function allNodes(nodes: PmlNode[]): PmlNode[] {
 }
 
 suite('Snippets', () => {
-	for (const file of ['blocks.json', 'gadgets.json']) {
+	for (const file of ['blocks.json']) {
 		for (const [name, snippet] of load(file)) {
 			test(`${file} "${name}" expands to closed PML blocks`, () => {
 				const lines = expand(snippet.body);
@@ -60,7 +60,7 @@ suite('Snippets', () => {
 	});
 
 	test('every snippet has one prefix of its own, so it is listed once', () => {
-		const prefixes = ['blocks.json', 'gadgets.json'].flatMap(load).map(([, snippet]) => snippet.prefix);
+		const prefixes = ['blocks.json'].flatMap(load).map(([, snippet]) => snippet.prefix);
 		assert.ok(prefixes.every(prefix => typeof prefix === 'string'), 'a prefix array lists the snippet once per prefix');
 		const duplicates = prefixes.filter((prefix, index) => prefixes.indexOf(prefix) !== index);
 		assert.deepStrictEqual(duplicates, []);
@@ -73,7 +73,7 @@ suite('Snippets', () => {
 		assert.deepStrictEqual(bodies.get('ifelseif'), ['if', '', 'elseif', '', 'else', '', 'endif']);
 	});
 
-	test('VS Code offers the block and gadget snippets', async () => {
+	test('VS Code offers the block snippets', async () => {
 		const document = await vscode.workspace.openTextDocument({ language: 'pml', content: '' });
 		await vscode.window.showTextDocument(document);
 		const list = await vscode.commands.executeCommand<vscode.CompletionList>(
@@ -81,7 +81,7 @@ suite('Snippets', () => {
 		const labels = list.items
 			.filter(item => item.kind === vscode.CompletionItemKind.Snippet)
 			.map(item => typeof item.label === 'string' ? item.label : item.label.label);
-		for (const prefix of ['do', 'if', 'ifelse', 'ifelseif', 'handle', 'button', 'toggle', 'frame', 'list']) {
+		for (const prefix of ['do', 'if', 'ifelse', 'ifelseif', 'handle']) {
 			assert.strictEqual(labels.filter(label => label === prefix).length, 1, `snippet "${prefix}" should be offered once`);
 		}
 	});
