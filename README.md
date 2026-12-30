@@ -133,11 +133,83 @@ List your PMLLIB folders in `pml.pmllib.paths`: one per entry, or several separa
 
 Suggestions are grouped by **module**: the folder above `Forms`, `Functions`, `Objects` or `Commands`, as in AVEVA's PMLLIB (`design\functions\…` is module `design`). The module is shown beside each suggestion. The current file's module comes first, then the modules in `pml.pmllib.sharedModules` (default `common`), then the rest. Set `pml.pmllib.otherModules` to `hide` to suggest only the current and shared modules; an untitled file, which is in no module, still gets everything. Hover and Go to Definition work for every module.
 
-For a team, put the setting in the workspace's `.vscode/settings.json`:
+| Setting | Default | Description |
+|---|---|---|
+| `pml.pmllib.paths` | `[]` | PMLLIB folders. Several folders go in separate entries, or in one entry separated by `;`. `%VARIABLE%` is expanded. |
+| `pml.pmllib.sharedModules` | `["common"]` | Modules suggested in every file, after the file's own module. Several modules go in separate entries, or in one entry separated by `;` or `,`. Case doesn't matter. |
+| `pml.pmllib.otherModules` | `last` | `last` lists the other modules after these; `hide` leaves them out. |
+
+#### Setting it up in the Settings UI
+
+1. Open **File > Preferences > Settings** (Ctrl+,).
+2. Choose the **User** tab for yourself only, or the **Workspace** tab to share the setting with everyone who opens the folder.
+3. Type `pml.pmllib` in the search box. The three settings above are listed.
+4. **Paths**: click **Add Item**, type a folder such as `C:\Work\PMLLIB` and press **OK**. Repeat for each folder, or put several in one item: `\\server\share\PMLLIB;C:\Work\PMLLIB`.
+5. **Shared Modules**: click **Add Item** for each module (`common`, `ivtools`), or type them in one item: `common; ivtools`. Delete `common` if you don't want it.
+6. **Other Modules**: choose `last` or `hide` in the list.
+
+The library is read again as soon as a setting changes; the status bar shows the progress.
+
+#### Editing settings.json
+
+Run **Preferences: Open User Settings (JSON)** or **Preferences: Open Workspace Settings (JSON)** from the Command Palette (Ctrl+Shift+P). The workspace file is `.vscode/settings.json` in the folder. In JSON, write each `\` in a path as `\\`.
+
+Several folders, one per entry:
 
 ```json
-{ "pml.pmllib.paths": ["\\\\server\\share\\PMLLIB"] }
+{
+  "pml.pmllib.paths": [
+    "\\\\server\\share\\PMLLIB",
+    "C:\\Work\\PMLLIB",
+    "%USERPROFILE%\\Documents\\PMLLIB"
+  ]
+}
 ```
+
+The same folders in one entry, separated by `;` as in AVEVA's `PMLLIB` variable:
+
+```json
+{
+  "pml.pmllib.paths": ["\\\\server\\share\\PMLLIB;C:\\Work\\PMLLIB;%USERPROFILE%\\Documents\\PMLLIB"]
+}
+```
+
+Use the `PMLLIB` environment variable of the PC, when it is set:
+
+```json
+{
+  "pml.pmllib.paths": ["%PMLLIB%"]
+}
+```
+
+Shared modules, either style:
+
+```json
+{
+  "pml.pmllib.sharedModules": ["common", "ivtools", "admin"]
+}
+```
+
+```json
+{
+  "pml.pmllib.sharedModules": ["common; ivtools, admin"]
+}
+```
+
+A complete team example for `.vscode/settings.json`: the shared library plus a personal folder, the `common` and `tools` modules in every file, and other modules hidden:
+
+```json
+{
+  "pml.pmllib.paths": [
+    "\\\\server\\share\\PMLLIB",
+    "%USERPROFILE%\\Documents\\PMLLIB"
+  ],
+  "pml.pmllib.sharedModules": ["common", "tools"],
+  "pml.pmllib.otherModules": "hide"
+}
+```
+
+Quotes around a folder are removed, and blanks and empty parts (a trailing `;`) are ignored. A folder that doesn't exist is skipped.
 
 ### Error descriptions
 
