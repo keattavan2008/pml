@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import * as vscode from 'vscode';
-import { describeLine, exportMacro, handleCodes, parseMessages } from '../errorMessages';
+import { describeLine, exportMacro, handleCodes, isDescription, parseMessages } from '../errorMessages';
 
 // Made-up texts: the real ones come from the user's own installation.
 const exported = [
@@ -46,6 +46,25 @@ suite('Error descriptions', () => {
 			'elsehandle (54, 25) (41, 12) $* 54,25: design elements not found; 41,12: Invalid name');
 		assert.strictEqual(describeLine('handle (9, 9)', messages), undefined, 'unknown codes stay as they are');
 		assert.strictEqual(describeLine('handle (1, 204)', messages), undefined, 'a message without text adds no empty comment');
+	});
+
+	test('a description written by the extension is updated when the codes change; a comment typed by hand is kept', () => {
+		assert.strictEqual(describeLine('handle (41, 12) $* design elements not found', messages), 'handle (41, 12) $* Invalid name');
+		assert.strictEqual(describeLine('handle (54, 25) (41, 12) $* Invalid name', messages),
+			'handle (54, 25) (41, 12) $* 54,25: design elements not found; 41,12: Invalid name');
+		assert.strictEqual(describeLine('handle (54, 25) $* 54,25: design elements not found; 41,12: Invalid name', messages),
+			'handle (54, 25) $* design elements not found');
+		assert.strictEqual(describeLine('handle (54, 25) $* design elements not found', messages), undefined, 'already right');
+		assert.strictEqual(describeLine('handle (41, 12) $* my own note', messages), undefined, 'typed by hand');
+		assert.strictEqual(describeLine('handle (41, 1) $* Invalid name', messages), undefined, 'a code without a text (a number being typed) keeps it');
+	});
+
+	test('recognises its own descriptions, also shortened ones', () => {
+		assert.ok(isDescription('design elements not found', messages));
+		assert.ok(isDescription('First line of a…', messages));
+		assert.ok(isDescription('54,25: design elements not found; 41,12: Inv…', messages));
+		assert.ok(!isDescription('design elements', messages));
+		assert.ok(!isDescription('54,25: Invalid name', messages));
 	});
 
 	test('the export macro writes to the given file and uses only the product\'s own message object', () => {
@@ -93,6 +112,12 @@ suite('Error descriptions in the editor', () => {
 		editor.selection = new vscode.Selection(end, end);
 		await vscode.commands.executeCommand('type', { text: '\n' });
 		assert.strictEqual(await lineOnceChanged(editor.document, 1, 'handle (54, 25)'), 'handle (54, 25) $* design elements not found');
+	});
+
+	test('changing the codes of a described line updates its description at once', async () => {
+		const editor = await openText('handle (54, 25) $* design elements not found');
+		await editor.edit(builder => builder.replace(new vscode.Range(0, 8, 0, 14), '41, 12'));
+		assert.strictEqual(await lineOnceChanged(editor.document, 0, 'handle (41, 12) $* design elements not found'), 'handle (41, 12) $* Invalid name');
 	});
 
 	test('hover on the codes shows the message', async () => {
